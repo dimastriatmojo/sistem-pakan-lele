@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Aturan | Sistem Pakan Lele</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .panel{background:white;padding:22px;border:1px solid #e1e8e5;border-radius:14px;margin:20px 0}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .full{grid-column:1/-1}
+    select,textarea{width:100%;padding:12px;border:1px solid #cbd6d1;border-radius:8px;font:inherit;background:white}
+    textarea{min-height:75px}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse}
+    th,td{text-align:left;padding:11px;border-bottom:1px solid #e5ece8;vertical-align:top}
+    th{background:#f0f5f2;white-space:nowrap}
+    .actions{display:flex;gap:7px;flex-wrap:wrap}
+    .small{padding:7px 10px;font-size:13px;white-space:nowrap}
+    .danger{background:#a83232}
+    .secondary{background:#e8efec;color:#173b31}
+    .notice{background:#fff8e8;border:1px solid #ead7a6;padding:12px;border-radius:8px;color:#624b16}
+    .hidden{display:none}
+    .muted-small{font-size:13px;color:#64736d}
+    @media(max-width:650px){.grid{grid-template-columns:1fr}.full{grid-column:auto}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <strong>Sistem Rekomendasi Pakan Lele</strong>
+    <a href="dashboard.html" style="color:white">Dashboard</a>
+  </header>
+  <main class="container">
+    <h1>Data Aturan</h1>
+    <p class="muted">Kelola aturan IF-THEN yang akan dipakai mesin Forward Chaining. Setiap aturan harus memiliki kondisi dan sumber referensi yang dapat diperiksa.</p>
+
+    <section class="panel">
+      <h2 id="ruleFormTitle">Tambah Aturan</h2>
+      <form id="ruleForm">
+        <input type="hidden" id="ruleId">
+        <div class="grid">
+          <div><label for="kodeAturan">Kode aturan *</label><input id="kodeAturan" maxlength="20" required placeholder="R001"></div>
+          <div><label for="namaAturan">Nama aturan *</label><input id="namaAturan" maxlength="150" required placeholder="Rekomendasi kategori pakan"></div>
+          <div><label for="kategoriAturan">Kategori hasil *</label><select id="kategoriAturan" required><option value="">Memuat kategori...</option></select></div>
+          <div><label for="prioritas">Prioritas *</label><input id="prioritas" type="number" min="1" step="1" value="1" required></div>
+          <div><label for="validasi">Status validasi</label><select id="validasi"><option value="belum_divalidasi">Belum divalidasi</option><option value="tervalidasi">Tervalidasi</option></select></div>
+          <div class="full"><label for="deskripsiAturan">Deskripsi</label><textarea id="deskripsiAturan" placeholder="Jelaskan tujuan atau dasar aturan."></textarea></div>
+          <div class="full"><label for="sumberAturan">Sumber referensi *</label><textarea id="sumberAturan" required placeholder="Cantumkan sumber teknis, dokumen, atau rujukan yang mendukung aturan ini."></textarea></div>
+        </div>
+        <p class="notice">Aturan baru selalu tersimpan dalam keadaan nonaktif. Aktifkan hanya setelah kondisi, kategori hasil, dan sumber referensinya diperiksa. Status “tervalidasi” merupakan pernyataan admin bahwa rujukan telah diperiksa, bukan validasi otomatis oleh aplikasi.</p>
+        <p><button type="submit" id="saveRuleButton">Simpan Aturan</button> <button type="button" id="cancelRuleButton" class="secondary" hidden>Batal Edit</button></p>
+        <p id="ruleMessage" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Daftar Aturan</h2>
+      <p id="rulesTableMessage" class="muted">Memuat aturan...</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kode</th><th>Nama Aturan</th><th>Kategori</th><th>Kondisi</th><th>Validasi</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody id="rulesTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="conditionPanel">
+      <h2 id="conditionTitle">Kondisi Aturan</h2>
+      <p class="muted-small">Setiap kriteria hanya dapat digunakan satu kali dalam satu aturan. Kondisi dalam satu aturan akan digabungkan dengan logika AND.</p>
+      <form id="conditionForm">
+        <input type="hidden" id="conditionId">
+        <div class="grid">
+          <div><label for="conditionCriteria">Kriteria *</label><select id="conditionCriteria" required><option value="">Pilih kriteria</option></select></div>
+          <div><label for="conditionOperator">Operator *</label><select id="conditionOperator" required></select></div>
+          <div id="numericValueWrap"><label for="numericValue">Nilai *</label><input id="numericValue" type="number" step="any"></div>
+          <div id="rangeMinWrap" class="hidden"><label for="rangeMin">Nilai minimum *</label><input id="rangeMin" type="number" step="any"></div>
+          <div id="rangeMaxWrap" class="hidden"><label for="rangeMax">Nilai maksimum *</label><input id="rangeMax" type="number" step="any"></div>
+          <div id="textValueWrap" class="hidden"><label for="textValue">Nilai teks *</label><input id="textValue" type="text"></div>
+        </div>
+        <p><button type="submit" id="saveConditionButton">Tambah Kondisi</button> <button type="button" id="cancelConditionButton" class="secondary" hidden>Batal Edit Kondisi</button></p>
+        <p id="conditionMessage" class="message" role="status"></p>
+      </form>
+      <h3>Kondisi yang sudah ditambahkan</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kriteria</th><th>Operator</th><th>Nilai</th><th>Aksi</th></tr></thead>
+          <tbody id="conditionsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="assets/js/modules/aturan.js"></script>
+</body>
+</html>

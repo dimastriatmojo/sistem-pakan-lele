@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b32">
+  <title>Dashboard | Sistem Rekomendasi Pakan Lele</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body class="dashboard-page">
+  <div class="dashboard-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+      <a class="brand" href="dashboard.html">
+        <span class="brand-mark" aria-hidden="true">PL</span>
+        <span class="brand-copy">
+          <strong>Pakan Lele</strong>
+          <small>Admin workspace</small>
+        </span>
+      </a>
+
+      <div class="nav-caption">MENU UTAMA</div>
+      <nav class="side-nav">
+        <a class="nav-link active" href="dashboard.html" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">▦</span><span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="data-ikan.html">
+          <span class="nav-icon" aria-hidden="true">◉</span><span>Data Ikan</span>
+        </a>
+        <a class="nav-link" href="data-pakan.html">
+          <span class="nav-icon" aria-hidden="true">▤</span><span>Data Pakan</span>
+        </a>
+        <a class="nav-link" href="kriteria.html">
+          <span class="nav-icon" aria-hidden="true">☷</span><span>Kriteria</span>
+        </a>
+        <a class="nav-link" href="aturan.html">
+          <span class="nav-icon" aria-hidden="true">⌘</span><span>Data Aturan</span>
+        </a>
+      </nav>
+
+      <div class="nav-caption nav-caption-spaced">ANALISIS</div>
+      <nav class="side-nav">
+        <a class="nav-link" href="rekomendasi.html">
+          <span class="nav-icon" aria-hidden="true">✳</span><span>Rekomendasi</span>
+        </a>
+        <a class="nav-link" href="laporan.html">
+          <span class="nav-icon" aria-hidden="true">▧</span><span>Laporan</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-help">
+          <span class="help-dot"></span>
+          <div><strong>Sistem aktif</strong><small>Koneksi aplikasi siap digunakan</small></div>
+        </div>
+        <div class="sidebar-version">Sistem Rekomendasi Pakan Lele</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="dashboard-topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu-button" id="sidebarToggle" type="button" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+          <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-separator">/</span><strong>Dashboard</strong></div>
+        </div>
+        <div class="topbar-right">
+          <span class="topbar-date" id="todayLabel">Memuat tanggal...</span>
+          <div class="admin-chip">
+            <span class="admin-avatar" id="adminInitials">A</span>
+            <span class="admin-info"><strong id="adminName">Admin</strong><small>Administrator</small></span>
+          </div>
+          <button id="logoutButton" class="logout-button" type="button">Keluar</button>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <section class="welcome-section">
+          <div>
+            <p class="eyebrow">RINGKASAN SISTEM</p>
+            <h1 id="welcomeTitle">Selamat datang, Admin</h1>
+            <p class="welcome-description">Pantau data ikan, persediaan informasi pakan, aturan, dan aktivitas rekomendasi dari satu halaman.</p>
+          </div>
+          <a class="primary-action" href="rekomendasi.html"><span aria-hidden="true">＋</span> Buat rekomendasi</a>
+        </section>
+
+        <section class="metrics-grid" aria-label="Ringkasan data aplikasi">
+          <article class="metric-card metric-green">
+            <div class="metric-top"><span class="metric-label">Data ikan</span><span class="metric-icon" aria-hidden="true">◉</span></div>
+            <strong class="metric-value" id="countIkan">...</strong>
+            <span class="metric-foot">Total sampel ikan tersimpan</span>
+          </article>
+          <article class="metric-card metric-blue">
+            <div class="metric-top"><span class="metric-label">Produk pakan aktif</span><span class="metric-icon" aria-hidden="true">▤</span></div>
+            <strong class="metric-value" id="countPakan">...</strong>
+            <span class="metric-foot">Produk dengan status aktif</span>
+          </article>
+          <article class="metric-card metric-violet">
+            <div class="metric-top"><span class="metric-label">Kriteria aktif</span><span class="metric-icon" aria-hidden="true">☷</span></div>
+            <strong class="metric-value" id="countKriteria">...</strong>
+            <span class="metric-foot">Parameter penilaian ikan</span>
+          </article>
+          <article class="metric-card metric-amber">
+            <div class="metric-top"><span class="metric-label">Aturan siap digunakan</span><span class="metric-icon" aria-hidden="true">⌘</span></div>
+            <strong class="metric-value" id="countAturan">...</strong>
+            <span class="metric-foot">Aktif dan sudah tervalidasi</span>
+          </article>
+          <article class="metric-card metric-slate">
+            <div class="metric-top"><span class="metric-label">Total konsultasi</span><span class="metric-icon" aria-hidden="true">▧</span></div>
+            <strong class="metric-value" id="countKonsultasi">...</strong>
+            <span class="metric-foot">Seluruh riwayat analisis</span>
+          </article>
+        </section>
+
+        <section class="notice-panel" id="rulesNotice" hidden>
+          <span class="notice-symbol" aria-hidden="true">!</span>
+          <div><strong>Aturan rekomendasi belum siap</strong><p>Belum ada aturan yang aktif dan tervalidasi. Periksa sumber, kondisi, serta status aturan sebelum menjalankan rekomendasi aktual.</p></div>
+          <a href="aturan.html">Periksa aturan</a>
+        </section>
+
+        <section class="dashboard-main-grid">
+          <div class="content-column">
+            <section class="surface-card quick-actions-card">
+              <div class="section-heading">
+                <div><p class="eyebrow">AKSES CEPAT</p><h2>Kelola aplikasi</h2></div>
+                <span class="section-note">Pilih modul untuk melanjutkan pekerjaan</span>
+              </div>
+              <div class="quick-actions-grid">
+                <a class="quick-action" href="data-ikan.html"><span class="quick-icon icon-fish">◉</span><span><strong>Data Ikan</strong><small>Kelola sampel dan kolam</small></span><span class="quick-arrow">›</span></a>
+                <a class="quick-action" href="data-pakan.html"><span class="quick-icon icon-feed">▤</span><span><strong>Data Pakan</strong><small>Kelola produk dan kategori</small></span><span class="quick-arrow">›</span></a>
+                <a class="quick-action" href="kriteria.html"><span class="quick-icon icon-criteria">☷</span><span><strong>Kriteria</strong><small>Atur parameter penilaian</small></span><span class="quick-arrow">›</span></a>
+                <a class="quick-action" href="aturan.html"><span class="quick-icon icon-rules">⌘</span><span><strong>Data Aturan</strong><small>Kelola basis pengetahuan</small></span><span class="quick-arrow">›</span></a>
+                <a class="quick-action" href="rekomendasi.html"><span class="quick-icon icon-recommend">✳</span><span><strong>Rekomendasi</strong><small>Jalankan Forward Chaining</small></span><span class="quick-arrow">›</span></a>
+                <a class="quick-action" href="laporan.html"><span class="quick-icon icon-report">▧</span><span><strong>Laporan</strong><small>Lihat riwayat dan hasil analisis</small></span><span class="quick-arrow">›</span></a>
+              </div>
+            </section>
+
+            <section class="surface-card recent-card">
+              <div class="section-heading">
+                <div><p class="eyebrow">AKTIVITAS TERBARU</p><h2>Riwayat konsultasi</h2></div>
+                <a class="text-link" href="laporan.html">Lihat semua <span aria-hidden="true">›</span></a>
+              </div>
+              <div class="table-scroll">
+                <table class="recent-table">
+                  <thead><tr><th>Waktu</th><th>Sampel ikan</th><th>Status</th><th>Hasil</th></tr></thead>
+                  <tbody id="recentConsultations"><tr><td colspan="4" class="table-placeholder">Memuat aktivitas terbaru...</td></tr></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <aside class="right-column">
+            <section class="surface-card status-card">
+              <div class="section-heading compact-heading"><div><p class="eyebrow">MONITORING</p><h2>Status konsultasi</h2></div></div>
+              <div class="status-total"><strong id="statusTotal">...</strong><span>konsultasi tercatat</span></div>
+              <div class="status-row"><div><span class="status-dot dot-success"></span><span>Berhasil</span><strong id="statusBerhasil">...</strong></div><div class="status-track"><span id="barBerhasil" class="status-fill fill-success"></span></div></div>
+              <div class="status-row"><div><span class="status-dot dot-warning"></span><span>Tidak ditemukan</span><strong id="statusTidakDitemukan">...</strong></div><div class="status-track"><span id="barTidakDitemukan" class="status-fill fill-warning"></span></div></div>
+              <div class="status-row"><div><span class="status-dot dot-danger"></span><span>Konflik</span><strong id="statusKonflik">...</strong></div><div class="status-track"><span id="barKonflik" class="status-fill fill-danger"></span></div></div>
+              <div class="status-row"><div><span class="status-dot dot-neutral"></span><span>Diproses</span><strong id="statusDiproses">...</strong></div><div class="status-track"><span id="barDiproses" class="status-fill fill-neutral"></span></div></div>
+              <p class="status-footnote">Persentase dihitung dari seluruh konsultasi yang tercatat.</p>
+            </section>
+
+            <section class="surface-card system-card">
+              <div class="section-heading compact-heading"><div><p class="eyebrow">KONDISI DATA</p><h2>Kesiapan sistem</h2></div></div>
+              <div class="readiness-item"><span class="readiness-icon">✓</span><div><strong>Koneksi admin</strong><small id="connectionStatus">Memeriksa sesi...</small></div></div>
+              <div class="readiness-item"><span class="readiness-icon" id="ruleReadinessIcon">…</span><div><strong>Basis aturan</strong><small id="ruleReadinessText">Memeriksa aturan...</small></div></div>
+              <div class="readiness-item"><span class="readiness-icon">i</span><div><strong>Catatan penggunaan</strong><small>Gunakan aturan yang memiliki sumber teknis dan sudah diperiksa.</small></div></div>
+              <a class="secondary-action" href="aturan.html">Kelola basis aturan <span aria-hidden="true">›</span></a>
+            </section>
+          </aside>
+        </section>
+
+        <footer class="dashboard-footer"><span>© <span id="currentYear"></span> Sistem Rekomendasi Pakan Lele</span><span>Panel administrator</span></footer>
+        <p class="dashboard-message" id="dashboardMessage" role="status"></p>
+      </main>
+    </div>
+  </div>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+  <script type="module" src="assets/js/dashboard.js"></script>
+</body>
+</html>

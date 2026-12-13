@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login Admin | Sistem Pakan Lele</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <h1>Sistem Rekomendasi Pakan Lele</h1>
+    <p class="muted">Masuk menggunakan akun admin.</p>
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button type="submit">Masuk</button>
+      <p id="message" class="message" role="status"></p>
+    </form>
+  </main>
+  <script type="module" src="assets/js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Data Ikan</title><link rel="stylesheet" href="assets/css/style.css">
+<style>
+.panel{background:white;padding:22px;border:1px solid #e1e8e5;border-radius:14px;margin:20px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid .full{grid-column:1/-1}textarea{width:100%;padding:12px;border:1px solid #cbd6d1;border-radius:8px;font:inherit}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid #e5ece8}th{background:#f0f5f2}
+.actions{display:flex;gap:8px}.small{padding:7px 10px;font-size:13px}.danger{background:#a83232}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.grid .full{grid-column:auto}}
+</style></head>
+<body><header class="topbar"><strong>Sistem Rekomendasi Pakan Lele</strong><a href="dashboard.html" style="color:white">Dashboard</a></header>
+<main class="container"><h1>Data Ikan Lele</h1><p class="muted">Kelola data sampel atau kelompok ikan yang dianalisis.</p>
+<section class="panel"><h2 id="formTitle">Tambah Data Ikan</h2>
+<form id="fishForm"><input type="hidden" id="recordId"><div class="grid">
+<div><label for="kodeSampel">Kode sampel *</label><input id="kodeSampel" required maxlength="30" placeholder="LELE-001"></div>
+<div><label for="strain">Jenis / strain lele</label><input id="strain" maxlength="100" placeholder="Lele sangkuriang"></div>
+<div><label for="kodeKolam">Kode kolam</label><input id="kodeKolam" maxlength="30" placeholder="KOLAM-A1"></div>
+<div class="full"><label for="catatan">Catatan</label><textarea id="catatan"></textarea></div></div>
+<p><button id="saveButton">Simpan Data</button> <button type="button" id="cancelButton" class="secondary" hidden>Batal Edit</button></p><p id="formMessage" class="message"></p></form></section>
+<section class="panel"><h2>Daftar Data Ikan</h2><p id="tableMessage" class="muted">Memuat data...</p><div class="table-wrap"><table><thead><tr><th>Kode</th><th>Strain</th><th>Kolam</th><th>Catatan</th><th>Aksi</th></tr></thead><tbody id="fishTableBody"></tbody></table></div></section></main>
+<script type="module" src="assets/js/modules/data-ikan.js"></script></body></html>
