@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kriteria | Sistem Pakan Lele</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .panel{background:white;padding:22px;border:1px solid #e1e8e5;border-radius:14px;margin:20px 0}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .full{grid-column:1/-1}
+    select,textarea{width:100%;padding:12px;border:1px solid #cbd6d1;border-radius:8px;font:inherit;background:white}
+    textarea{min-height:75px}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse}
+    th,td{text-align:left;padding:11px;border-bottom:1px solid #e5ece8;white-space:nowrap}
+    th{background:#f0f5f2}
+    .actions{display:flex;gap:8px}
+    .small{padding:7px 10px;font-size:13px}
+    .danger{background:#a83232}
+    .notice{background:#fff8e8;border:1px solid #ead7a6;padding:12px;border-radius:8px;color:#624b16}
+    @media(max-width:650px){.grid{grid-template-columns:1fr}.full{grid-column:auto}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <strong>Sistem Rekomendasi Pakan Lele</strong>
+    <a href="dashboard.html" style="color:white">Dashboard</a>
+  </header>
+  <main class="container">
+    <h1>Data Kriteria</h1>
+    <p class="muted">Kriteria merupakan parameter yang digunakan sistem untuk menilai kondisi ikan sebelum menentukan kategori pakan.</p>
+
+    <section class="panel">
+      <h2 id="formTitle">Tambah Kriteria</h2>
+      <form id="criteriaForm">
+        <input type="hidden" id="recordId">
+        <div class="grid">
+          <div>
+            <label for="kode">Kode kriteria *</label>
+            <input id="kode" maxlength="20" required placeholder="Contoh: K04">
+          </div>
+          <div>
+            <label for="nama">Nama kriteria *</label>
+            <input id="nama" maxlength="100" required placeholder="Nama parameter">
+          </div>
+          <div>
+            <label for="tipe">Tipe data *</label>
+            <select id="tipe" required>
+              <option value="numeric">Angka (numeric)</option>
+              <option value="text">Teks (text)</option>
+            </select>
+          </div>
+          <div>
+            <label for="satuan">Satuan</label>
+            <input id="satuan" maxlength="30" placeholder="Contoh: cm, gram/ekor">
+          </div>
+          <div class="full">
+            <label for="deskripsi">Deskripsi</label>
+            <textarea id="deskripsi" placeholder="Jelaskan parameter yang diukur atau dipilih."></textarea>
+          </div>
+          <div>
+            <label for="wajib">Pengisian</label>
+            <select id="wajib">
+              <option value="true">Wajib diisi</option>
+              <option value="false">Opsional</option>
+            </select>
+          </div>
+          <div>
+            <label for="aktif">Status</label>
+            <select id="aktif">
+              <option value="true">Aktif</option>
+              <option value="false">Tidak aktif</option>
+            </select>
+          </div>
+        </div>
+        <p class="notice">Catatan: untuk versi ini, kriteria numeric dan text dapat digunakan pada kondisi aturan. Kriteria boolean belum disediakan pada form karena tabel detail_aturan saat ini belum memiliki kolom nilai boolean.</p>
+        <p>
+          <button type="submit" id="saveButton">Simpan Kriteria</button>
+          <button type="button" id="cancelButton" class="secondary" hidden>Batal Edit</button>
+        </p>
+        <p id="formMessage" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Daftar Kriteria</h2>
+      <p id="tableMessage" class="muted">Memuat data...</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kode</th><th>Nama Kriteria</th><th>Tipe</th><th>Satuan</th><th>Pengisian</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody id="criteriaTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="assets/js/modules/kriteria.js"></script>
+</body>
+</html>

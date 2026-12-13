@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laporan | Sistem Rekomendasi Pakan Lele</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .report-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+    .toolbar{display:flex;gap:8px;flex-wrap:wrap}
+    .filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
+    .filters input,.filters select{width:100%}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
+    .stat{background:#fff;border:1px solid #e1e8e5;border-radius:12px;padding:16px}
+    .stat span{display:block;color:#64736d;font-size:13px}
+    .stat strong{display:block;font-size:27px;margin-top:6px}
+    .panel{background:#fff;border:1px solid #e1e8e5;border-radius:14px;padding:20px;margin:18px 0}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse}
+    th,td{text-align:left;padding:11px;border-bottom:1px solid #e5ece8;vertical-align:top}
+    th{background:#f0f5f2;white-space:nowrap}
+    .small{padding:7px 10px;font-size:13px}
+    .secondary{background:#e8efec;color:#173b31}
+    .status{display:inline-block;border-radius:20px;padding:4px 9px;font-size:12px;background:#edf1ef;color:#42534c;white-space:nowrap}
+    .status.berhasil{background:#e8f7ee;color:#176b3b}
+    .status.konflik{background:#fff0df;color:#8a4b00}
+    .status.tidak_ditemukan{background:#fcecec;color:#9b3030}
+    .detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .detail-box{background:#f7faf8;border:1px solid #e5ece8;border-radius:10px;padding:14px}
+    .detail-box h3{margin-top:0}
+    .detail-list{padding-left:20px;margin-bottom:0}
+    .muted-small{color:#64736d;font-size:13px}
+    .hidden{display:none}
+    .empty{padding:18px;text-align:center;color:#64736d}
+    .report-title-print{display:none}
+    @media(max-width:800px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.filters,.detail-grid{grid-template-columns:1fr}.panel{padding:15px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:22px}}
+    @media print{
+      body{background:#fff!important;color:#000!important}
+      .topbar,.no-print,.toolbar,.filters,.detail-actions{display:none!important}
+      .container{width:100%;max-width:none;margin:0;padding:0}
+      .panel,.stat,.detail-box{box-shadow:none;border:1px solid #bbb;break-inside:avoid}
+      .stats{grid-template-columns:repeat(4,1fr)}
+      .report-title-print{display:block}
+      table{font-size:10px}
+      th,td{padding:6px}
+      a{color:#000;text-decoration:none}
+      .status{border:1px solid #999;background:#fff!important;color:#000!important}
+      #detailPanel{display:block!important}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <strong>Sistem Rekomendasi Pakan Lele</strong>
+    <a href="dashboard.html" style="color:white">Dashboard</a>
+  </header>
+
+  <main class="container">
+    <div class="report-head">
+      <div>
+        <h1>Laporan dan Dokumentasi Pengujian</h1>
+        <p class="muted">Rekap konsultasi, input kondisi ikan, hasil rekomendasi, dan jejak pencocokan aturan.</p>
+      </div>
+      <div class="toolbar no-print">
+        <button type="button" id="exportCsvButton" class="secondary">Ekspor CSV</button>
+        <button type="button" id="printButton">Cetak / Simpan PDF</button>
+      </div>
+    </div>
+
+    <h2 class="report-title-print">Laporan Sistem Rekomendasi Pakan Lele</h2>
+
+    <section class="panel no-print">
+      <h2>Filter Laporan</h2>
+      <form id="filterForm" class="filters">
+        <div>
+          <label for="dateFrom">Dari tanggal</label>
+          <input type="date" id="dateFrom">
+        </div>
+        <div>
+          <label for="dateTo">Sampai tanggal</label>
+          <input type="date" id="dateTo">
+        </div>
+        <div>
+          <label for="statusFilter">Status konsultasi</label>
+          <select id="statusFilter">
+            <option value="">Semua status</option>
+            <option value="berhasil">Berhasil</option>
+            <option value="tidak_ditemukan">Tidak ditemukan</option>
+            <option value="konflik">Konflik</option>
+            <option value="diproses">Diproses</option>
+          </select>
+        </div>
+        <div>
+          <label for="searchInput">Cari laporan</label>
+          <input type="search" id="searchInput" placeholder="Kode sampel atau catatan">
+        </div>
+        <div class="toolbar" style="grid-column:1/-1">
+          <button type="submit">Terapkan Filter</button>
+          <button type="button" id="clearFilterButton" class="secondary">Reset Filter</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="stats" aria-label="Ringkasan laporan">
+      <article class="stat"><span>Total konsultasi</span><strong id="totalCount">-</strong></article>
+      <article class="stat"><span>Rekomendasi berhasil</span><strong id="successCount">-</strong></article>
+      <article class="stat"><span>Tidak ditemukan</span><strong id="notFoundCount">-</strong></article>
+      <article class="stat"><span>Konflik aturan</span><strong id="conflictCount">-</strong></article>
+    </section>
+
+    <section class="panel">
+      <h2>Daftar Riwayat Konsultasi</h2>
+      <p id="tableMessage" class="muted-small">Memuat laporan dari Supabase...</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Kode Sampel</th>
+              <th>Status</th>
+              <th>Hasil Rekomendasi</th>
+              <th>Admin</th>
+              <th class="no-print">Detail</th>
+            </tr>
+          </thead>
+          <tbody id="reportTableBody"></tbody>
+        </table>
+      </div>
+      <p class="muted-small">Laporan menampilkan maksimal 500 konsultasi terbaru untuk menjaga kinerja halaman. Gunakan filter tanggal untuk mempersempit pencarian.</p>
+    </section>
+
+    <section class="panel hidden" id="detailPanel">
+      <div class="report-head">
+        <div>
+          <h2>Detail Konsultasi</h2>
+          <p id="detailSubtitle" class="muted-small"></p>
+        </div>
+        <div class="toolbar detail-actions no-print">
+          <button type="button" id="printDetailButton" class="secondary">Cetak Detail</button>
+          <button type="button" id="closeDetailButton" class="secondary">Tutup</button>
+        </div>
+      </div>
+      <div id="detailContent"></div>
+    </section>
+
+    <p id="pageMessage" class="muted-small" role="status"></p>
+  </main>
+
+  <script type="module" src="assets/js/modules/laporan.js"></script>
+</body>
+</html>
