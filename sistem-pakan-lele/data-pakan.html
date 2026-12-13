@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Data Pakan</title><link rel="stylesheet" href="assets/css/style.css">
+<style>
+.panel{background:white;padding:22px;border:1px solid #e1e8e5;border-radius:14px;margin:20px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid .full{grid-column:1/-1}
+select,textarea{width:100%;padding:12px;border:1px solid #cbd6d1;border-radius:8px;font:inherit;background:white}textarea{min-height:75px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid #e5ece8;white-space:nowrap}th{background:#f0f5f2}
+.actions{display:flex;gap:8px}.small{padding:7px 10px;font-size:13px}.danger{background:#a83232}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.grid .full{grid-column:auto}}
+</style></head>
+<body><header class="topbar"><strong>Sistem Rekomendasi Pakan Lele</strong><a href="dashboard.html" style="color:white">Dashboard</a></header>
+<main class="container"><h1>Data Pakan</h1><p class="muted">Kelola kategori dan spesifikasi produk pakan ikan lele.</p>
+<section class="panel"><h2 id="formTitle">Tambah Produk Pakan</h2><form id="feedForm"><input type="hidden" id="recordId"><div class="grid">
+<div><label for="kodePakan">Kode pakan *</label><input id="kodePakan" maxlength="30" required placeholder="PKN-001"></div>
+<div><label for="namaPakan">Nama pakan *</label><input id="namaPakan" maxlength="150" required></div>
+<div><label for="kategori">Kategori *</label><select id="kategori" required><option value="">Memuat kategori...</option></select></div>
+<div><label for="merek">Merek</label><input id="merek" maxlength="100"></div>
+<div><label for="bentuk">Bentuk pakan</label><select id="bentuk"><option value="">Pilih bentuk</option><option value="apung">Apung</option><option value="tenggelam">Tenggelam</option><option value="semi-apung">Semi-apung</option><option value="lainnya">Lainnya</option></select></div>
+<div><label for="ukuran">Ukuran pelet (mm)</label><input id="ukuran" type="number" min="0.01" step="0.01"></div>
+<div><label for="protein">Protein (%)</label><input id="protein" type="number" min="0" max="100" step="0.01"></div>
+<div><label for="aktif">Status</label><select id="aktif"><option value="true">Aktif</option><option value="false">Tidak aktif</option></select></div>
+<div class="full"><label for="sumber">Sumber referensi / spesifikasi</label><textarea id="sumber" placeholder="Sumber spesifikasi atau label produk"></textarea></div></div>
+<p><button id="saveButton">Simpan Produk</button> <button type="button" id="cancelButton" class="secondary" hidden>Batal Edit</button></p><p id="formMessage" class="message"></p></form></section>
+<section class="panel"><h2>Daftar Produk Pakan</h2><p id="tableMessage" class="muted">Memuat data...</p><div class="table-wrap"><table><thead><tr><th>Kode</th><th>Nama</th><th>Kategori</th><th>Bentuk</th><th>Ukuran</th><th>Protein</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="feedTableBody"></tbody></table></div></section></main>
+<script type="module" src="assets/js/modules/data-pakan.js"></script></body></html>
